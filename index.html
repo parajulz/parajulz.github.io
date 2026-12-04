@@ -4159,8 +4159,42 @@ html:has(#panel-home.active),body:has(#panel-home.active){height:auto!important;
 #course-hover:not([hidden]) section:nth-child(2){animation-delay:.1s!important}
 #course-hover:not([hidden]) section:nth-child(3){animation-delay:.2s!important}
 #course-hover .course-line span{font-size:13px!important}
+/* --- v3: centered header, one-line roles + quote, bigger tabs, tighter spacing --- */
+.site-nav-inner{flex-wrap:wrap!important;height:auto!important;padding:.55rem 16px .2rem!important;gap:.1rem!important}
+.nav-logo{font-size:13px!important}
+.tab-links{width:100%!important;overflow:visible!important;justify-content:space-between!important;gap:0!important;padding-bottom:0!important}
+.tab-links li{flex:1 1 auto;display:flex}
+.tab-links li a{flex:1;justify-content:center!important;padding:0 2px!important;height:44px!important;font-size:clamp(10.5px,3.1vw,12.5px)!important;letter-spacing:.04em!important;color:#5a5750!important;font-weight:500}
+.tab-links li a.active{color:var(--ink)!important;font-weight:700}
+#panel-home.active{padding-top:100px!important}
+#panel-home .home-editorial{padding:6px 16px 110px!important}
+#panel-home .home-main{gap:.9rem!important}
+#panel-home .name-signature-row{justify-content:center!important;text-align:center!important}
+#panel-home .home-intro h1{text-align:center!important;font-size:clamp(3.2rem,16vw,4.6rem)!important;line-height:.98!important}
+#panel-home .hero-subtitle{justify-content:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;gap:.35rem!important;font-size:2.6vw!important;letter-spacing:.02em!important;margin:0!important;text-align:center}
+#panel-home .hero-subtitle .role-word{white-space:nowrap}
+#panel-home .home-portrait{margin:0!important;padding:8px 12px 18px 4px!important}
+#panel-home .home-quote-slot{width:100%!important;padding:0!important;margin:0!important}
+#panel-home .home-quote-slot .hero-quote{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;column-gap:.3em!important;row-gap:2px!important;width:100%!important}
+#panel-home .home-quote-slot .hero-quote-row{display:contents!important}
+#panel-home .home-quote-slot .hero-quote .hero-quote-row.hero-quote-row-one,#panel-home .home-quote-slot .hero-quote .hero-quote-row.hero-quote-row-two span{font-size:6vw!important;line-height:1.15!important;white-space:nowrap!important;font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.025em}
+#panel-home .home-quote-slot .hero-quote-row-one{display:block!important;order:1}
+#panel-home .home-quote-slot .hero-quote-row-two span{order:2}
+#panel-home .home-quote-slot .hero-quote-row-two .hero-quote-flower{order:3;width:20px!important;height:20px!important;flex:0 0 20px!important;display:block!important}
+#panel-home .quote-credit{order:4;flex:0 0 100%;margin-top:2px!important}
+#panel-home .hero-btns{justify-content:center!important;margin-top:.2rem!important}
+#panel-home .home-education{margin:.2rem 0 0!important}
 }
 </style>
+<style id="bits-bounce-v2">
+.bits-word{animation:bitsBounce 2.2s ease-in-out infinite!important;transform-origin:50% 100%;cursor:pointer!important;color:var(--pink)!important;text-decoration:underline dotted rgba(196,96,122,.55);text-underline-offset:.14em;text-decoration-thickness:2px}
+@keyframes bitsBounce{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(-14px) scale(.96,1.06)}70%{transform:translateY(0) scale(1.08,.9)}78%{transform:translateY(-7px) scale(.98,1.03)}86%{transform:translateY(0) scale(1.03,.97)}93%{transform:translateY(-2px)}}
+.bits-word:hover,.bits-word.show{animation:none!important;transform:translateY(-1px)}
+.bits-word.show::after{opacity:1!important;transform:translate(-50%,0) scale(1)!important}
+@media(max-width:700px){.bits-word::after{font-size:8px!important;bottom:auto!important;top:calc(100% + 10px)!important;left:0!important;transform:translate(0,-6px) scale(.98)!important}.bits-word.show::after,.bits-word:hover::after{transform:translate(0,0) scale(1)!important}}
+@media(prefers-reduced-motion:reduce){.bits-word{animation:none!important}}
+</style>
+<script>(function(){var w=document.querySelector('.bits-word');if(!w)return;w.setAttribute('role','button');w.setAttribute('tabindex','0');function t(e){e.stopPropagation();w.classList.toggle('show')}w.addEventListener('click',t);w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t(e)}});document.addEventListener('click',function(e){if(!w.contains(e.target))w.classList.remove('show')})})();</script>
 </body>
 </html>
 <style>
